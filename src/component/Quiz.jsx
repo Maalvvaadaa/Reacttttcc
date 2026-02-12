@@ -32,7 +32,7 @@ function Quiz() {
   const [isQuizFinished, setIsQuizFinished] = useState(false)
 
                      
-  const selectedAnswer = userAnswers[currentQuestion]; //option is null
+  const selectedAnswer = userAnswers[currentQuestion]; 
 
   function handleSelectOption(option) {
     // setOptionSelected(option)
@@ -55,8 +55,15 @@ function Quiz() {
   }
 }
 
+function restartQuiz() {
+  setUserAnswers(initialAnswers);
+  setCurrentQuestion(0);
+  setIsQuizFinished(false);
+}
+
+
     if (isQuizFinished) {
-        return <Results userAnswers={userAnswers} questionBank={questionBank} />;
+        return <Results userAnswers={userAnswers} questionBank={questionBank} restartQuiz={restartQuiz} />;
     }
 
 
@@ -64,7 +71,7 @@ function Quiz() {
     <div>
       <h2> Question {currentQuestion + 1}</h2>
       <p className="question"> {questionBank[currentQuestion].question} </p>
-      {questionBank[currentQuestion].options.map((option, i) => ( // looping through the options of the current question in the questionBank, (questionbank ..... access the first item in the list and access the question property inside of the object)
+      {questionBank[currentQuestion].options.map((option, i) => ( 
         <button key={i} className={"option" + (selectedAnswer === option ? " selected" : "")} 
         onClick={() => handleSelectOption(option)}>
           {option}
